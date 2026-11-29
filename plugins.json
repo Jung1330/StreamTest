@@ -1,10 +1,10 @@
 [
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=animecix.tv&sz=%size%",
-        "fileHash": "sha256-ef4c6f124eaf726bfabff89d177e3328d411525fa8de8a94084b7f87438a40a6",
+        "fileHash": "sha256-92ef9b773612d546eb8ffa33787da85fae9c68a24aa52ea7942401f750da0194",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 26784,
+        "fileSize": 29494,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -15,7 +15,7 @@
         "tvTypes": [
             "Anime"
         ],
-        "version": 9,
+        "version": 10,
         "internalName": "AnimeciX",
         "description": "StreamTest - AnimeciX G\u00fcncel Eklentisi (AI ile dinamik X-E-H \u015fifreleme ve tau-video deste\u011fi eklenmi\u015ftir).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/AnimeciX.cs3",
@@ -23,10 +23,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=asyaanimeleri.top&sz=%size%",
-        "fileHash": "sha256-aa03a8f971c5c579bd0336d4311b3447e2ef461de6d49dd7100319c241cc3fe5",
+        "fileHash": "sha256-c6df83323cfd80971206492b2c55bb0960c91bb7d85f0ef30c36ef8532a8547b",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 17079,
+        "fileSize": 19840,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -38,7 +38,7 @@
             "Anime",
             "AnimeMovie"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Asyaanimeleri",
         "description": "StreamTest - AsyaAnimeleri Anime, Donghua ve Anime Filmleri Eklentisi.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Asyaanimeleri.cs3",
@@ -46,10 +46,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=asyadizi.com&sz=%size%",
-        "fileHash": "sha256-4e98e1b1c56bc4c501a4dbe77710df3441649d848ca039ab990043a90ad3c6c7",
+        "fileHash": "sha256-0b140609ddc0d3c8615f6305e89dd12952025c09173981f5f77713dfae3606e2",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 15207,
+        "fileSize": 18070,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -63,7 +63,7 @@
             "Movie",
             "Anime"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Asyadizi",
         "description": "StreamTest - AsyaDizi T\u00fcrk\u00e7e Altyaz\u0131l\u0131 Kore, \u00c7in, Japon, Tayland Dizileri, BL Dizileri ve Anime Eklentisi.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Asyadizi.cs3",
@@ -71,10 +71,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=www.dizibox.live&sz=%size%",
-        "fileHash": "sha256-c1944f93699aa0616b92a8fd199bfccfd1900dca21715540103e79070adf69aa",
+        "fileHash": "sha256-eafd46f33159a35373e907f213a2988c99795c148754923dd151b5acc9356784",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 33205,
+        "fileSize": 35907,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -85,7 +85,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 3,
+        "version": 4,
         "internalName": "Dizibox",
         "description": "StreamTest - DiziBOX Yabanc\u0131 Dizi Eklentisi (DBX Pro, Moly+, \u00c7oklu Oynat\u0131c\u0131, 1080p HLS & \u0130ndirme Destekli).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizibox.cs3",
@@ -93,10 +93,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=dizican.cc&sz=%size%",
-        "fileHash": "sha256-8c7c34ed17d52508ccbb17ddea173962a447837a4bedeb74aeb4ae8f3dcc34af",
+        "fileHash": "sha256-b033d9a6b6a6a3b7bf60bd4253af24faa82498077205068444eedba63f55eedd",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 28634,
+        "fileSize": 31248,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -109,7 +109,7 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Dizican",
         "description": "StreamTest - DiziCaN Kore, \u00c7in, Japon, Tayland Dizileri ve Asya Filmleri Eklentisi.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizican.cs3",
@@ -117,104 +117,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=dizigom.news&sz=%size%",
-        "fileHash": "sha256-1db72a4f2e9bd2373fed7527675e6a8f5899d88920346bb75015aed7c9be3b09",
+        "fileHash": "sha256-2e0eabaa37532c59a5351fdf067ac71fa982b5087adaa320962aa43b5efa94b3",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 20359,
-        "status": 1,
-        "language": "tr",
-        "authors": [
-            "Jung1330",
-            "StreamTest",
-            "AI-Assistant"
-        ],
-        "tvTypes": [
-            "TvSeries",
-            "Movie",
-            "Anime"
-        ],
-        "version": 1,
-        "internalName": "Dizigom",
-        "description": "StreamTest - DiziGom Full HD 1080p Yabanc\u0131 & Yerli Dizi, Film, Anime ve Platform Eklentisi.",
-        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizigom.cs3",
-        "name": "Dizigom"
-    },
-    {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=dizilla.la&sz=%size%",
-        "fileHash": "sha256-b9bf76578e5efeb9877a9d5ea896b547e75afdf678f1d3f0a3e8451174bfe6a0",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 20101,
-        "status": 1,
-        "language": "tr",
-        "authors": [
-            "Jung1330",
-            "StreamTest",
-            "AI-Assistant"
-        ],
-        "tvTypes": [
-            "TvSeries"
-        ],
-        "version": 4,
-        "internalName": "Dizilla",
-        "description": "StreamTest - Dizilla Yabanc\u0131 Dizi Eklentisi (Pichive gate + 1080p HLS).",
-        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizilla.cs3",
-        "name": "Dizilla"
-    },
-    {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimag2.icu&sz=%size%",
-        "fileHash": "sha256-cd489335e856a2449603705e037e95d0a2b00e365cc6e65f47a5d43006247c11",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 20411,
-        "status": 1,
-        "language": "tr",
-        "authors": [
-            "Jung1330",
-            "StreamTest",
-            "AI-Assistant"
-        ],
-        "tvTypes": [
-            "TvSeries",
-            "Movie",
-            "Anime"
-        ],
-        "version": 3,
-        "internalName": "Dizimag",
-        "description": "StreamTest - Dizimag Yabanc\u0131 Dizi, Film ve Anime Eklentisi (Pilavyer HLS + Altyaz\u0131 destekli).",
-        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizimag.cs3",
-        "name": "Dizimag"
-    },
-    {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.icu&sz=%size%",
-        "fileHash": "sha256-e87c38a27bd565db7abf32b16ab9dd76bdc03a4450cbd7de30e74f8698c0b527",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 20362,
-        "status": 1,
-        "language": "tr",
-        "authors": [
-            "Jung1330",
-            "StreamTest",
-            "AI-Assistant"
-        ],
-        "tvTypes": [
-            "TvSeries",
-            "Movie",
-            "Anime"
-        ],
-        "version": 1,
-        "internalName": "Dizimom",
-        "description": "StreamTest - DiziMom Yabanc\u0131 & Yerli Dizi, Film, Anime ve Platform Eklentisi.",
-        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizimom.cs3",
-        "name": "Dizimom"
-    },
-    {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizipal.live&sz=%size%",
-        "fileHash": "sha256-c78839c7e6e927de3ac628a247f72521269698bacaa75120a7949a0a4065d5b6",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 20435,
+        "fileSize": 23166,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -228,6 +134,100 @@
             "Anime"
         ],
         "version": 2,
+        "internalName": "Dizigom",
+        "description": "StreamTest - DiziGom Full HD 1080p Yabanc\u0131 & Yerli Dizi, Film, Anime ve Platform Eklentisi.",
+        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizigom.cs3",
+        "name": "Dizigom"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=dizilla.la&sz=%size%",
+        "fileHash": "sha256-9432a3dbdc3df6163310fb96574840a59530b067508f34ec94fa24db0756236c",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
+        "fileSize": 22808,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "Jung1330",
+            "StreamTest",
+            "AI-Assistant"
+        ],
+        "tvTypes": [
+            "TvSeries"
+        ],
+        "version": 5,
+        "internalName": "Dizilla",
+        "description": "StreamTest - Dizilla Yabanc\u0131 Dizi Eklentisi (Pichive gate + 1080p HLS).",
+        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizilla.cs3",
+        "name": "Dizilla"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimag2.icu&sz=%size%",
+        "fileHash": "sha256-609a2a30a7bd0684f772ab825523b0d9173b16d1375b793bc9e164d18dec67e0",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
+        "fileSize": 23223,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "Jung1330",
+            "StreamTest",
+            "AI-Assistant"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "Movie",
+            "Anime"
+        ],
+        "version": 4,
+        "internalName": "Dizimag",
+        "description": "StreamTest - Dizimag Yabanc\u0131 Dizi, Film ve Anime Eklentisi (Pilavyer HLS + Altyaz\u0131 destekli).",
+        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizimag.cs3",
+        "name": "Dizimag"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizimom.icu&sz=%size%",
+        "fileHash": "sha256-d5109e069d4e646e8f8c3fbe1a0ee85de8ae2647418d3d4d09f4df8106c603db",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
+        "fileSize": 23171,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "Jung1330",
+            "StreamTest",
+            "AI-Assistant"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "Movie",
+            "Anime"
+        ],
+        "version": 2,
+        "internalName": "Dizimom",
+        "description": "StreamTest - DiziMom Yabanc\u0131 & Yerli Dizi, Film, Anime ve Platform Eklentisi.",
+        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizimom.cs3",
+        "name": "Dizimom"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=ddizipal.live&sz=%size%",
+        "fileHash": "sha256-8b90c5a6baff27760d5ac804708ebf7ee03cf74057b3fa0a8f257d5c10d5ac75",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
+        "fileSize": 23240,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "Jung1330",
+            "StreamTest",
+            "AI-Assistant"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "Movie",
+            "Anime"
+        ],
+        "version": 3,
         "internalName": "Dizipal",
         "description": "StreamTest - DiziPAL Yabanc\u0131/Yerli Dizi, Film, Anime ve Platform (Exxen, BluTV, Gain, Netflix, Disney+, TOD, Tabii) Eklentisi.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dizipal.cs3",
@@ -235,10 +235,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=diziwatch.org&sz=%size%",
-        "fileHash": "sha256-72ca020156bf50ac658886bb65eef84f945352475e1e6c8561c379c7e2cc4a51",
+        "fileHash": "sha256-1c5b28718277c5dc7e7d4287da68bd816cd995b3dcd720cf4673136824f19489",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 19010,
+        "fileSize": 21566,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -250,7 +250,7 @@
             "Anime",
             "TvSeries"
         ],
-        "version": 4,
+        "version": 5,
         "internalName": "Diziwatch",
         "description": "StreamTest - Diziwatch G\u00fcncel Anime & Dizi Eklentisi (sayfalama ve oynat\u0131c\u0131 taramas\u0131 d\u00fczeltildi).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Diziwatch.cs3",
@@ -258,10 +258,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=diziyou.love&sz=%size%",
-        "fileHash": "sha256-41daeb9c0d989843b1463ce51d5cb7f4d81c51fd15fc0034607fd460b273d409",
+        "fileHash": "sha256-c049ff135059abaa5f986033f3e9efe20ded82103a84c73edda69563341b57c5",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 18952,
+        "fileSize": 21611,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -272,7 +272,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 7,
+        "version": 8,
         "internalName": "Diziyou",
         "description": "StreamTest - Diziyou Yabanc\u0131 Dizi Eklentisi (do\u011frudan HLS oynatma).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Diziyou.cs3",
@@ -280,10 +280,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=dramadizilerim1.com&sz=%size%",
-        "fileHash": "sha256-abd049603f076b46e3aa2afb2c044e97e11bc02ed78713942976f2175cfa8410",
+        "fileHash": "sha256-54ca4e9ee6b9ac28c55f5e7ce8f81d224aa97200a96db1cf784f1ed1d38c4361",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 18131,
+        "fileSize": 20874,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -294,7 +294,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 7,
+        "version": 8,
         "internalName": "Dramadizilerim",
         "description": "StreamTest - Drama Dizilerim (dikey mini diziler) eklentisi: HLS oynatma deste\u011fi.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dramadizilerim.cs3",
@@ -302,10 +302,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=dramadunyam.com&sz=%size%",
-        "fileHash": "sha256-ce13603110cbe4b5c42f504c4fa0e27bb60f8809afcfdf50bffb46cd35dc49f5",
+        "fileHash": "sha256-749c477830c64d760dbe49610e49b9f11d19b29262618b4f70be227ac48d4f68",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 15472,
+        "fileSize": 18088,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -317,7 +317,7 @@
             "TvSeries",
             "AsianDrama"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Dramadunyam",
         "description": "StreamTest - DramaD\u00fcnyam T\u00fcrk\u00e7e Dublaj & Altyaz\u0131l\u0131 K\u0131sa/Mini Dizi Eklentisi.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Dramadunyam.cs3",
@@ -325,10 +325,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=filmmakinesi.to&sz=%size%",
-        "fileHash": "sha256-bb5ec8c9a07ec237fb8bec9ad5379880c629092ac9db289288698e4247faa317",
+        "fileHash": "sha256-1ef126b72c27808a664d998c35f11f5f30ecb82ced8c7236ed66188e7bb3ebe1",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 29150,
+        "fileSize": 31749,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -340,7 +340,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 6,
+        "version": 7,
         "internalName": "Filmmakinesi",
         "description": "StreamTest - FilmMakinesi Film & Dizi Eklentisi (HLS + Rapidrame indirme + altyaz\u0131).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Filmmakinesi.cs3",
@@ -348,10 +348,78 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=filmmodu.cc&sz=%size%",
-        "fileHash": "sha256-d1ef6ed2e9814cbf15fd104f8452147050b9d0dcd03be8ab9e8bac95aac55418",
+        "fileHash": "sha256-ee47cf88612e315ba21dca85b99d052fe2e6203acb2a6c631e0a94b49cdac587",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 23143,
+        "fileSize": 25755,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "Jung1330",
+            "StreamTest",
+            "AI-Assistant"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 3,
+        "internalName": "Filmmodu",
+        "description": "StreamTest - Filmmodu HD Film ve Yabanc\u0131 Dizi Eklentisi (Bepeak HLS + Altyaz\u0131 destekli).",
+        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Filmmodu.cs3",
+        "name": "Filmmodu"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=fullhdfilmizlesene.now&sz=%size%",
+        "fileHash": "sha256-ae9ac7fd1011520ae1b94c0de5331fc4c85bff2fc89b8781529472af3aeaa341",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
+        "fileSize": 19233,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "Jung1330",
+            "StreamTest",
+            "AI-Assistant"
+        ],
+        "tvTypes": [
+            "Movie"
+        ],
+        "version": 2,
+        "internalName": "Fullhdfilmizlesene",
+        "description": "StreamTest - FullHDFilmizlesene 4K & Full HD T\u00fcrk\u00e7e Dublaj ve Altyaz\u0131l\u0131 Film Eklentisi.",
+        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Fullhdfilmizlesene.cs3",
+        "name": "Fullhdfilmizlesene"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=hdfilmcehennemi.nl&sz=%size%",
+        "fileHash": "sha256-3e5a2268122bd47a4f958a10e808e1297c02581082326825c4041c171ef9587d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
+        "fileSize": 37719,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "Jung1330",
+            "StreamTest",
+            "AI-Assistant"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 10,
+        "internalName": "Hdfilmcehennemi",
+        "description": "StreamTest - HDFilmCehennemi Film & Dizi Eklentisi (site i\u00e7i arama, HLS, altyaz\u0131 ve \u00e7ift sesli rplayer indirme deste\u011fi).",
+        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Hdfilmcehennemi.cs3",
+        "name": "Hdfilmcehennemi"
+    },
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=hdfilmizle.live&sz=%size%",
+        "fileHash": "sha256-c844ef8c9f5217cedc54165de136e6ed7da547377df2267bf133783f51dc4500",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
+        "fileSize": 22669,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -364,74 +432,6 @@
             "TvSeries"
         ],
         "version": 2,
-        "internalName": "Filmmodu",
-        "description": "StreamTest - Filmmodu HD Film ve Yabanc\u0131 Dizi Eklentisi (Bepeak HLS + Altyaz\u0131 destekli).",
-        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Filmmodu.cs3",
-        "name": "Filmmodu"
-    },
-    {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=fullhdfilmizlesene.now&sz=%size%",
-        "fileHash": "sha256-9d58b39c11443df4bf1066bc935a6ff05ab0dd27693b49760af4bce08cc8ab9e",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 16370,
-        "status": 1,
-        "language": "tr",
-        "authors": [
-            "Jung1330",
-            "StreamTest",
-            "AI-Assistant"
-        ],
-        "tvTypes": [
-            "Movie"
-        ],
-        "version": 1,
-        "internalName": "Fullhdfilmizlesene",
-        "description": "StreamTest - FullHDFilmizlesene 4K & Full HD T\u00fcrk\u00e7e Dublaj ve Altyaz\u0131l\u0131 Film Eklentisi.",
-        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Fullhdfilmizlesene.cs3",
-        "name": "Fullhdfilmizlesene"
-    },
-    {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=hdfilmcehennemi.nl&sz=%size%",
-        "fileHash": "sha256-7a64387b5e535cbb63adc51f19a5ecc006eb674dc42246dd01054511d7e878b7",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 34856,
-        "status": 1,
-        "language": "tr",
-        "authors": [
-            "Jung1330",
-            "StreamTest",
-            "AI-Assistant"
-        ],
-        "tvTypes": [
-            "Movie",
-            "TvSeries"
-        ],
-        "version": 9,
-        "internalName": "Hdfilmcehennemi",
-        "description": "StreamTest - HDFilmCehennemi Film & Dizi Eklentisi (site i\u00e7i arama, HLS, altyaz\u0131 ve \u00e7ift sesli rplayer indirme deste\u011fi).",
-        "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Hdfilmcehennemi.cs3",
-        "name": "Hdfilmcehennemi"
-    },
-    {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=hdfilmizle.live&sz=%size%",
-        "fileHash": "sha256-b29f0ea9868fa10d017679038b5eda12ef258541ef6b2b6f034dd4d265bbbf48",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 19933,
-        "status": 1,
-        "language": "tr",
-        "authors": [
-            "Jung1330",
-            "StreamTest",
-            "AI-Assistant"
-        ],
-        "tvTypes": [
-            "Movie",
-            "TvSeries"
-        ],
-        "version": 1,
         "internalName": "Hdfilmizle",
         "description": "StreamTest - HDFilmizle 1080p T\u00fcrk\u00e7e Dublaj & Altyaz\u0131l\u0131 Film ve Yabanc\u0131 Dizi Eklentisi.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Hdfilmizle.cs3",
@@ -439,10 +439,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=hdkore1.com&sz=%size%",
-        "fileHash": "sha256-9e6ddce0b71b9ef7a2c3ee686a8ba9e840e2c1996fa4d6fc4b79b0050628c240",
+        "fileHash": "sha256-ba47208d891ba8d8a5c961ee4b3717ca89efa8283b42f440341bd6ff8895dbf8",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 23201,
+        "fileSize": 26017,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -454,7 +454,7 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 4,
+        "version": 5,
         "internalName": "Hdkore",
         "description": "StreamTest - HDKore G\u00fcncel Kore/\u00c7in Dizi & Film Eklentisi (do\u011frudan 1080p MP4 + altyaz\u0131 deste\u011fi).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Hdkore.cs3",
@@ -462,10 +462,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=jetfilmizle.app&sz=%size%",
-        "fileHash": "sha256-f63178ea8d162c4e2a6087ec97fc68664d742810afa702e7312115887bae6ab6",
+        "fileHash": "sha256-7e01c58688f03608580b594669ed6b9e19f0a4fe99c5731c6e74dfbf2361f2b1",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 42384,
+        "fileSize": 45004,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -477,7 +477,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 4,
+        "version": 5,
         "internalName": "Jetfilmizle",
         "description": "StreamTest - JetFilmizle Film & Yabanc\u0131/Yerli Dizi Eklentisi (T\u00fcrk\u00e7e Dublaj & Altyaz\u0131l\u0131, 1080p MP4/HLS & \u0130ndirme Destekli).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Jetfilmizle.cs3",
@@ -485,10 +485,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=koreanturk.tv&sz=%size%",
-        "fileHash": "sha256-714cf05e34620f07690dfaf056778580fe5958774b5470428596b2ec1e8e636b",
+        "fileHash": "sha256-78a1f382ce5b5992dbfe1847cf9a07d052d648a1787a77a75872fa48bca41e7b",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 28317,
+        "fileSize": 30887,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -501,7 +501,7 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 3,
+        "version": 4,
         "internalName": "Koreanturk",
         "description": "StreamTest - KoreanT\u00fcrk Kore Dizileri & Filmleri Eklentisi (T\u00fcrk\u00e7e Altyaz\u0131l\u0131, \u00c7oklu Oynat\u0131c\u0131 & \u0130ndirme Destekli).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Koreanturk.cs3",
@@ -509,10 +509,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=minidiziizle.com&sz=%size%",
-        "fileHash": "sha256-6445eebc1890968081f88bb4cd895c50cabfc21be6d3d379ab6dae7ee627e47f",
+        "fileHash": "sha256-eea1de9157d71737e17cefd4045cbe308281426a0bc76910c340ab23a7da8427",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 17548,
+        "fileSize": 20341,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -524,7 +524,7 @@
             "TvSeries",
             "AsianDrama"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Minidiziizle",
         "description": "StreamTest - Mini Dizi \u0130zle T\u00fcrk\u00e7e Dublaj & Altyaz\u0131l\u0131 K\u0131sa/Mini Dizi Eklentisi (1080p HLS).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Minidiziizle.cs3",
@@ -532,10 +532,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=myasiantv.rest&sz=%size%",
-        "fileHash": "sha256-28acb5e54cc02c79772cba7ff46846886415738ab5366307da3a08194a6b9f3e",
+        "fileHash": "sha256-bfd06614817887e498ffaee18f3284acc0a2424e18121434ac500a9e2e1375ff",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 20305,
+        "fileSize": 23001,
         "status": 1,
         "language": "en",
         "authors": [
@@ -548,7 +548,7 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Myasiantv",
         "description": "StreamTest - MyAsianTV English Subtitled Korean, Chinese, Japanese, Thai Dramas & Asian Movies.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Myasiantv.cs3",
@@ -556,10 +556,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=shortizle.com&sz=%size%",
-        "fileHash": "sha256-02e9beadbf9924c9987662cca0e0995aa026be51f2e854df89019e91e0251cbb",
+        "fileHash": "sha256-d5c641936f1fe6e7c392c28a4a605ab0b7ca680374781d24ba4dd5554a43fe4d",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 18666,
+        "fileSize": 21004,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -572,7 +572,7 @@
             "AsianDrama",
             "Movie"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Shortizle",
         "description": "StreamTest - Shortizle T\u00fcrk\u00e7e Dublaj & Altyaz\u0131l\u0131 K\u0131sa/Mini Dizi, K-Drama ve Film Eklentisi (1080p HLS).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Shortizle.cs3",
@@ -580,10 +580,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=tranimeizle.live&sz=%size%",
-        "fileHash": "sha256-c63ae24ad70668505365c263c786c1de10f4cb3ed4ebdff9a0b30ecb7a2cd68a",
+        "fileHash": "sha256-9a92f5c78146335aaa351b012d63c9a572eb9956bbae097de0e5c730d7f73e13",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 27016,
+        "fileSize": 29879,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -594,7 +594,7 @@
         "tvTypes": [
             "Anime"
         ],
-        "version": 5,
+        "version": 6,
         "internalName": "TRAnimeIzle",
         "description": "StreamTest - TRAnime\u0130zle G\u00fcncel Anime Eklentisi (yeni site API'si: s\u0131ralama, katalog aramas\u0131, b\u00f6l\u00fcm listesi ve HLS kaynak \u00e7\u00f6z\u00fcm\u00fc).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/TRAnimeIzle.cs3",
@@ -602,10 +602,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=webdramaturkey2.com&sz=%size%",
-        "fileHash": "sha256-6c18bd57e7be48a2ebf0aca1e22c99b9127d89a8828fa2a9a8a7f1d42dbc48a7",
+        "fileHash": "sha256-ad5ece229e7e95ec6056c5ca54a522cbb9f035fea45b24db5b1e27a473d78bb6",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 18917,
+        "fileSize": 21717,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -619,7 +619,7 @@
             "Movie",
             "Anime"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "Webdramaturkey",
         "description": "StreamTest - WebDramaTurkey Kore, \u00c7in, Japon, Tayland Dizileri, Filmleri ve Animeleri Eklentisi.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Webdramaturkey.cs3",
