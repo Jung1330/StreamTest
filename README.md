@@ -29,14 +29,14 @@ Bu depo, **CloudStream 3** uygulaması için güncel **Türkçe** (ve seçkin **
 | :--- | :--- | :---: | :--- | :--- |
 | **FullHDFilmizlesene** | `www.fullhdfilmizlesene.now` | 🇹🇷 TR | Film | 4K / 1080p Türkçe Dublaj & Altyazılı filmler; `scx` (ROT13+Base64) & RapidVid çift sesli HLS + VTT altyazı |
 | **HDFilmizle** | `www.hdfilmizle.live` | 🇹🇷 TR | Film, Yabancı Dizi | 1080p Türkçe Dublaj & Altyazılı film/dizi arşivi, anlık JSON arama; Vidrame & VidMoxy HLS + VTT altyazı |
-| **DiziPAL** | `ddizipal.live` | 🇹🇷 TR | Dizi, Film, Anime | Exxen, BluTV, GAIN, TOD, Tabii, Netflix, Disney+, Amazon Prime, HBO Max; Pilavyer HLS & altyazı |
-| **DiziGom** | `www.dizigom.news` | 🇹🇷 TR | Dizi, Film, Anime | Netflix, Disney+, Amazon Prime, HBO Max, Exxen, BluTV, GAIN; Pilavyer HLS & altyazı |
-| **DiziMom** | `ddizimom.icu` | 🇹🇷 TR | Dizi, Film, Anime | Yerli & yabancı dizi, film, anime ve platform katalogları; Pilavyer HLS & Türkçe altyazı |
+| **DiziPAL** | `ddizipal.biz` | 🇹🇷 TR | Dizi, Film, Anime | Exxen, BluTV, GAIN, TOD, Tabii, Netflix, Disney+, Amazon Prime, HBO Max; Pilavyer HLS & altyazı |
+| **DiziGom** | `dizigom2.biz` | 🇹🇷 TR | Dizi, Film, Anime | Netflix, Disney+, Amazon Prime, HBO Max, Exxen, BluTV, GAIN; Pilavyer HLS & altyazı |
+| **DiziMom** | `ddizimom.biz` | 🇹🇷 TR | Dizi, Film, Anime | Yerli & yabancı dizi, film, anime ve platform katalogları; Pilavyer HLS & Türkçe altyazı |
 | **Dizimag** | `ddizimag2.icu` | 🇹🇷 TR | Dizi, Film, Anime | Netflix, Disney+, Amazon Prime, Apple TV+ katalogları; Pilavyer HLS & Türkçe altyazı |
 | **HDFilmCehennemi** | `hdfilmcehennemi.nl` | 🇹🇷 TR | Film, Dizi | Yerel JSON + DuckDuckGo arama; `rplayer` / `CloseLoad` çift sesli (TR Dublaj / Orijinal) muxed HLS |
 | **FilmMakinesi** | `filmmakinesi.to` | 🇹🇷 TR | Film, Dizi | Sayfalanan film/dizi arşivi, şifreli oynatıcı çözümü, çift sesli muxed HLS & altyazı |
 | **Filmmodu** | `filmmodu.cc` | 🇹🇷 TR | Film, Dizi | Yeni, trend ve popüler filmler, yabancı diziler; Bepeak (CryptoJS AES) 1080p HLS |
-| **JetFilmizle** | `jetfilmizle.app` | 🇹🇷 TR | Film, Dizi | TR Dublaj / Altyazılı filmler, yerli & yabancı diziler; VideoPark (OPlay, Vip, Gold), PlayerX HLS/MP4 |
+| **JetFilmizle** | `jetfilmizle.eu` | 🇹🇷 TR | Film, Dizi | TR Dublaj / Altyazılı filmler, yerli & yabancı diziler; VideoPark (OPlay, Vip, Gold), PlayerX HLS/MP4 |
 | **DiziBOX** | `dizibox.live` | 🇹🇷 TR | Yabancı Dizi | Yıl ve tür kategorileri; DBX Pro (King/Molystream AES), Moly+ (VidMoly), OK.ru 1080p HLS |
 | **Dizilla** | `dizilla.la` | 🇹🇷 TR | Yabancı Dizi | Yabancı dizi arşivi, sezon/bölüm listeleme; Pichive 1080p HLS & altyazı |
 | **Diziyou** | `diziyou.love` | 🇹🇷 TR | Yabancı Dizi | Dizi arşivi ve canlı AJAX arama; TR Altyazılı / TR Dublaj / EN Altyazılı doğrudan HLS |
@@ -62,7 +62,7 @@ Bu depo, **CloudStream 3** uygulaması için güncel **Türkçe** (ve seçkin **
 | **WebDramaTurkey** | `webdramaturkey2.com` | 🇹🇷 TR | Asya Dizisi, Film, Anime | Kore, Çin, Japon ve Tayland dizileri; FirePlayer (`dtpasn.asia`) ve çoklu oynatıcılar |
 | **DiziCaN** | `dizican.cc` | 🇹🇷 TR | Asya Dizisi, Film, BL | Ülke ve yıl filtreli Kore, Çin, Japon, Tayland dizileri; VidMoly, OK.ru, HintPlayer |
 | **AsyaDizi** | `asyadizi.com` | 🇹🇷 TR | Asya Dizisi, Film, Anime | Çin, Kore, BL dizileri ve animeler; `vdo-src` Odnoklassniki/OK.ru ve VidMoly oynatıcı |
-| **MyAsianTV (EN)** | `ww7.myasiantv.rest` | 🇬🇧 EN | Asian Drama, Movie | **İngilizce Altyazılı (Eng Sub)** K-Drama, C-Drama, J-Drama & filmler; VidMoly, Streamtape, MixDrop |
+| **MyAsianTV (EN)** | `myasiantv.here` | 🇬🇧 EN | Asian Drama, Movie | **İngilizce Altyazılı (Eng Sub)** K-Drama, C-Drama, J-Drama & filmler; ZumiVids (`data-e`), VidMoly, Streamtape, MixDrop |
 
 ---
 
