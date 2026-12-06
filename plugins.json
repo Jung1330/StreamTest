@@ -485,10 +485,10 @@
     },
     {
         "iconUrl": "https://www.google.com/s2/favicons?domain=koreanturk.tv&sz=%size%",
-        "fileHash": "sha256-78a1f382ce5b5992dbfe1847cf9a07d052d648a1787a77a75872fa48bca41e7b",
+        "fileHash": "sha256-8c53ae803f25a22a1060f27c0765928e579597534e1ed6f5400a258c3a89e4ca",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 30887,
+        "fileSize": 31370,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -501,7 +501,7 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 4,
+        "version": 5,
         "internalName": "Koreanturk",
         "description": "StreamTest - KoreanT\u00fcrk Kore Dizileri & Filmleri Eklentisi (T\u00fcrk\u00e7e Altyaz\u0131l\u0131, \u00c7oklu Oynat\u0131c\u0131 & \u0130ndirme Destekli).",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Koreanturk.cs3",
@@ -531,11 +531,11 @@
         "name": "Minidiziizle"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=myasiantv.rest&sz=%size%",
-        "fileHash": "sha256-bfd06614817887e498ffaee18f3284acc0a2424e18121434ac500a9e2e1375ff",
+        "iconUrl": "https://www.google.com/s2/favicons?domain=myasiantv.here&sz=%size%",
+        "fileHash": "sha256-8b7d07c71ce7b7c25062dec9e05973c4cfe5df2b83b95a2b72b887871c2f1847",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/Jung1330/StreamTest",
-        "fileSize": 23001,
+        "fileSize": 26390,
         "status": 1,
         "language": "en",
         "authors": [
@@ -548,7 +548,7 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 2,
+        "version": 3,
         "internalName": "Myasiantv",
         "description": "StreamTest - MyAsianTV English Subtitled Korean, Chinese, Japanese, Thai Dramas & Asian Movies.",
         "url": "https://raw.githubusercontent.com/Jung1330/StreamTest/builds/Myasiantv.cs3",
