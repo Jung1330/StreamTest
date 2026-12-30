@@ -1,4 +1,4 @@
-version = 2
+version = 3
 
 cloudstream {
     authors     = listOf("Jung1330", "StreamTest", "AI-Assistant")
@@ -14,5 +14,5 @@ cloudstream {
     **/
     status  = 1
     tvTypes = listOf("AsianDrama", "TvSeries", "Movie")
-    iconUrl = "https://www.google.com/s2/favicons?domain=dizican.cc&sz=%size%"
+    iconUrl = "https://www.google.com/s2/favicons?domain=dizican.net&sz=%size%"
 }

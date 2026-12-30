@@ -11,86 +11,84 @@ import org.jsoup.nodes.Document
 import java.net.URLEncoder
 
 class Shortizle : MainAPI() {
-    override var mainUrl              = "https://shortizle.com"
+    override var mainUrl              = "https://shortizle.net"
     private val initialMainUrl = mainUrl
     override var name                 = "Shortizle"
     override val hasMainPage          = true
     override var lang                 = "tr"
     override val hasQuickSearch       = true
-    override val supportedTypes       = setOf(TvType.TvSeries, TvType.AsianDrama, TvType.Movie)
+    override val supportedTypes       = setOf(TvType.TvSeries, TvType.AsianDrama)
 
     override val mainPage = mainPageOf(
-        "$mainUrl/yeni-cikanlar" to "Yeni Çıkanlar",
-        "$mainUrl/trendler"      to "Trendler",
-        "$mainUrl/populer"       to "Popüler",
-        "$mainUrl/diziler"       to "Diziler",
-        "$mainUrl/k-drama"       to "K-Drama",
-        "$mainUrl/filmler"       to "Filmler"
+        "$mainUrl/yeni-diziler/"        to "Yeni Çıkanlar",
+        "$mainUrl/trend-diziler/"       to "Trendler",
+        "$mainUrl/en-cok-izlenenler/"   to "Popüler",
+        "$mainUrl/tum-diziler/"         to "Tüm Diziler",
+        "$mainUrl/tur/intikam/"         to "İntikam",
+        "$mainUrl/tur/milyarder-ceo/"   to "Milyarder & CEO",
+        "$mainUrl/tur/ask/"             to "Aşk",
+        "$mainUrl/tur/fantastik/"       to "Fantastik",
+        "$mainUrl/tur/aksiyon/"         to "Aksiyon"
     )
 
-    private val bgUrlRegex = Regex("""url\(['"]?(https?://[^'")\s]+)['"]?\)""")
+    private val mediaUrlRegex = Regex("""https?://[^\s"'<>\\]+\.(?:mp4|m3u8)(?:\?[^\s"'<>\\]*)?""", RegexOption.IGNORE_CASE)
+    private val subUrlRegex   = Regex("""https?://[^\s"'<>\\]+\.(?:vtt|srt)(?:\?[^\s"'<>\\]*)?""", RegexOption.IGNORE_CASE)
 
-    private fun extractProps(doc: Document): JSONObject? {
-        val raw = doc.selectFirst("script[data-page=app]")?.data()?.trim().orEmpty()
-        if (raw.isBlank()) return null
-        return runCatching { JSONObject(raw).optJSONObject("props") }.getOrNull()
-    }
-
-    private fun extractPoster(item: JSONObject): String? {
-        val direct = item.optString("poster").takeIf { it.isNotBlank() && it != "null" }
-        if (direct != null) return fixUrlNull(direct)
-        val grad = item.optString("poster_gradient")
-        val fromGrad = bgUrlRegex.find(grad)?.groupValues?.getOrNull(1)
-        return fixUrlNull(fromGrad)
-    }
-
-    private fun parseTitleArray(arr: JSONArray?): List<SearchResponse> {
-        if (arr == null) return emptyList()
+    private fun parseCards(doc: Document): List<SearchResponse> {
         val seen = LinkedHashSet<String>()
         val out = mutableListOf<SearchResponse>()
 
-        for (i in 0 until arr.length()) {
-            val item = arr.optJSONObject(i) ?: continue
-            val slug = item.optString("slug").trim()
-            val title = item.optString("name").trim()
-            if (slug.isBlank() || title.isBlank()) continue
+        doc.select("article.dc").forEach { card ->
+            val link = card.selectFirst("a.dc-img[href], a[href]") ?: return@forEach
+            val href = fixUrlNull(link.attr("href")) ?: return@forEach
+            if (!seen.add(href)) return@forEach
 
-            val url = "$mainUrl/icerik/$slug"
-            if (!seen.add(url)) continue
+            val img = card.selectFirst("img")
+            val title = card.selectFirst("h2, h3, .dc-title, .dc-name")?.text()?.trim().orEmpty()
+                .ifBlank { img?.attr("alt")?.trim().orEmpty() }
+                .ifBlank { link.attr("title").trim() }
+            if (title.isBlank()) return@forEach
 
-            val poster = extractPoster(item)
-            val year = item.optInt("year", 0).takeIf { it > 1900 }
-            val type = item.optString("type").lowercase()
+            val rawPoster = img?.attr("data-src")?.ifBlank { null } ?: img?.attr("src")
+            val poster = fixUrlNull(rawPoster)?.takeIf { !it.startsWith("data:") }
 
-            if (type == "movie") {
-                out.add(
-                    newMovieSearchResponse(title, url, TvType.Movie) {
-                        this.posterUrl = poster
-                        this.year      = year
-                    }
-                )
-            } else {
-                out.add(
-                    newTvSeriesSearchResponse(title, url, TvType.AsianDrama) {
-                        this.posterUrl = poster
-                        this.year      = year
-                    }
-                )
+            out.add(
+                newTvSeriesSearchResponse(title, href, TvType.AsianDrama) {
+                    this.posterUrl = poster
+                }
+            )
+        }
+
+        // Fallback: ItemList JSON-LD
+        if (out.isEmpty()) {
+            doc.select("script[type='application/ld+json']").forEach { sc ->
+                val obj = runCatching { JSONObject(sc.data().trim()) }.getOrNull() ?: return@forEach
+                val items = obj.optJSONObject("mainEntity")?.optJSONArray("itemListElement") ?: return@forEach
+                for (i in 0 until items.length()) {
+                    val el = items.optJSONObject(i) ?: continue
+                    val href = fixUrlNull(el.optString("url")) ?: continue
+                    val title = el.optString("name").trim()
+                    if (title.isBlank() || !seen.add(href)) continue
+                    out.add(newTvSeriesSearchResponse(title, href, TvType.AsianDrama))
+                }
             }
         }
+
         return out
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         DomainConfig.sync(this, "Shortizle")
         val request = request.copy(data = DomainConfig.rewrite(request.data, initialMainUrl, mainUrl))
-        val targetUrl = if (page <= 1) request.data else "${request.data}?page=$page"
-        val doc = app.get(targetUrl).document
-        val props = extractProps(doc)
-        val titlesObj = props?.optJSONObject("titles")
-        val dataArr = titlesObj?.optJSONArray("data") ?: props?.optJSONArray("titles")
-        val items = parseTitleArray(dataArr)
-        return newHomePageResponse(request.name, items, hasNext = items.isNotEmpty())
+        val targetUrl = if (page <= 1) {
+            request.data
+        } else {
+            "${request.data.trimEnd('/')}/sayfa/$page/"
+        }
+        val doc = app.get(targetUrl, referer = "$mainUrl/").document
+        val items = parseCards(doc)
+        val hasNext = doc.selectFirst("a[rel=next], a[href*='/sayfa/${page + 1}/']") != null
+        return newHomePageResponse(request.name, items, hasNext = hasNext)
     }
 
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
@@ -100,103 +98,108 @@ class Shortizle : MainAPI() {
         val trimmed = query.trim()
         if (trimmed.isEmpty()) return emptyList()
         val encoded = URLEncoder.encode(trimmed, "UTF-8")
-
-        val suggestText = runCatching {
-            app.get(
-                "$mainUrl/search/suggest?q=$encoded",
-                headers = mapOf(
-                    "Accept"           to "application/json",
-                    "X-Requested-With" to "XMLHttpRequest",
-                    "Referer"          to "$mainUrl/"
-                )
-            ).text
-        }.getOrNull().orEmpty()
-
-        val suggestArr = runCatching { JSONObject(suggestText).optJSONArray("titles") }.getOrNull()
-        val suggestItems = parseTitleArray(suggestArr)
-        if (suggestItems.isNotEmpty()) return suggestItems
-
-        val doc = runCatching { app.get("$mainUrl/search?q=$encoded").document }.getOrNull() ?: return emptyList()
-        val props = extractProps(doc)
-        val dataArr = props?.optJSONObject("titles")?.optJSONArray("data") ?: props?.optJSONArray("titles")
-        return parseTitleArray(dataArr)
+        val doc = runCatching {
+            app.get("$mainUrl/arama/?q=$encoded", referer = "$mainUrl/").document
+        }.getOrNull() ?: return emptyList()
+        return parseCards(doc)
     }
 
     override suspend fun load(url: String): LoadResponse? {
         DomainConfig.sync(this, "Shortizle")
         val url = DomainConfig.rewrite(url, initialMainUrl, mainUrl)
-        val cleanUrl = if (url.contains("/watch/")) {
-            val slug = url.substringAfter("/watch/").substringBefore("/").substringBefore("?")
-            "$mainUrl/icerik/$slug"
-        } else {
-            url
+        val doc = app.get(url, referer = "$mainUrl/").document
+
+        var ldSeries: JSONObject? = null
+        doc.select("script[type='application/ld+json']").forEach { sc ->
+            if (ldSeries != null) return@forEach
+            val raw = sc.data().trim()
+            val obj = runCatching { JSONObject(raw) }.getOrNull()
+            if (obj?.optString("@type").equals("TVSeries", ignoreCase = true)) {
+                ldSeries = obj
+            }
         }
 
-        val doc = app.get(cleanUrl).document
-        val props = extractProps(doc) ?: return null
-        val titleObj = props.optJSONObject("title") ?: return null
+        val title = ldSeries?.optString("name")?.trim()?.takeIf { it.isNotBlank() }
+            ?: doc.selectFirst("h1")?.text()?.trim()
+            ?: doc.selectFirst("meta[property='og:title']")?.attr("content")?.trim()
+            ?: return null
 
-        val slug = titleObj.optString("slug").trim().takeIf { it.isNotBlank() } ?: return null
-        val title = titleObj.optString("name").trim().takeIf { it.isNotBlank() } ?: return null
-        val plot = titleObj.optString("description").takeIf { it.isNotBlank() && it != "null" }
-        val poster = extractPoster(titleObj)
-            ?: fixUrlNull(doc.selectFirst("meta[property='og:image']")?.attr("content"))
-        val year = titleObj.optInt("year", 0).takeIf { it > 1900 }
-        val isMovie = titleObj.optString("type").equals("movie", ignoreCase = true)
+        val poster = fixUrlNull(
+            ldSeries?.optString("image")?.takeIf { it.isNotBlank() }
+                ?: doc.selectFirst("meta[property='og:image']")?.attr("content")
+        )
+        val plot = ldSeries?.optString("description")?.trim()?.takeIf { it.isNotBlank() }
+            ?: doc.selectFirst("meta[name='description']")?.attr("content")?.trim()
 
         val tags = mutableListOf<String>()
-        val genresArr = titleObj.optJSONArray("genres")
-        if (genresArr != null) {
-            for (i in 0 until genresArr.length()) {
-                val gName = genresArr.optJSONObject(i)?.optString("name")?.trim().orEmpty()
-                if (gName.isNotBlank()) tags.add(gName)
-            }
-        }
-
-        val recommendations = parseTitleArray(props.optJSONArray("recommended"))
-
-        val episodes = mutableListOf<Episode>()
-        val seasonsArr = titleObj.optJSONArray("seasons")
-        if (seasonsArr != null) {
-            for (sIdx in 0 until seasonsArr.length()) {
-                val sObj = seasonsArr.optJSONObject(sIdx) ?: continue
-                val sNum = sObj.optInt("number", 1).coerceAtLeast(1)
-                val epsArr = sObj.optJSONArray("episodes") ?: continue
-                for (eIdx in 0 until epsArr.length()) {
-                    val eObj = epsArr.optJSONObject(eIdx) ?: continue
-                    if (eObj.optBoolean("is_upcoming", false)) continue
-                    val eNum = eObj.optInt("number", eIdx + 1)
-                    val eName = eObj.optString("name").trim().ifBlank { "$eNum. Bölüm" }
-                    val watchUrl = "$mainUrl/watch/$slug/$sNum/$eNum"
-
-                    episodes.add(
-                        newEpisode(watchUrl) {
-                            this.name    = eName
-                            this.season  = sNum
-                            this.episode = eNum
-                        }
-                    )
+        val genreNode = ldSeries?.opt("genre")
+        when (genreNode) {
+            is JSONArray -> {
+                for (i in 0 until genreNode.length()) {
+                    genreNode.optString(i).trim().takeIf { it.isNotBlank() }?.let { tags.add(it) }
                 }
             }
+            is String -> if (genreNode.isNotBlank()) tags.add(genreNode.trim())
         }
 
-        if (isMovie && episodes.size <= 1) {
-            val watchUrl = episodes.firstOrNull()?.data ?: "$mainUrl/watch/$slug/1/1"
-            return newMovieLoadResponse(title, cleanUrl, TvType.Movie, watchUrl) {
-                this.posterUrl       = poster
-                this.plot            = plot
-                this.year            = year
-                this.tags            = tags
-                this.recommendations = recommendations
+        val episodes = mutableListOf<Episode>()
+        val seenEp = LinkedHashSet<String>()
+
+        val epArr = ldSeries?.optJSONArray("episode")
+        if (epArr != null && epArr.length() > 0) {
+            for (i in 0 until epArr.length()) {
+                val epObj = epArr.optJSONObject(i) ?: continue
+                val epUrl = fixUrlNull(epObj.optString("url")) ?: continue
+                if (!seenEp.add(epUrl)) continue
+                val epNum = epObj.optInt("episodeNumber", i + 1)
+                val seasonNum = epObj.optJSONObject("partOfSeason")?.optInt("seasonNumber", 1) ?: 1
+                val epName = epObj.optString("name").trim().ifBlank { "Bölüm $epNum" }
+                episodes.add(
+                    newEpisode(epUrl) {
+                        this.name    = epName
+                        this.season  = seasonNum
+                        this.episode = epNum
+                    }
+                )
             }
         }
 
-        return newTvSeriesLoadResponse(title, cleanUrl, TvType.AsianDrama, episodes) {
-            this.posterUrl       = poster
-            this.plot            = plot
-            this.year            = year
-            this.tags            = tags
-            this.recommendations = recommendations
+        if (episodes.isEmpty()) {
+            val basePath = url.trimEnd('/')
+            doc.select("a[href^='$basePath/'], a[href]").forEach { a ->
+                val epUrl = fixUrlNull(a.attr("href")) ?: return@forEach
+                val m = Regex("""^${Regex.escape(basePath)}/(\d+)/?$""").find(epUrl) ?: return@forEach
+                val epNum = m.groupValues[1].toIntOrNull() ?: return@forEach
+                if (!seenEp.add(epUrl)) return@forEach
+                episodes.add(
+                    newEpisode(epUrl) {
+                        this.name    = "Bölüm $epNum"
+                        this.season  = 1
+                        this.episode = epNum
+                    }
+                )
+            }
+        }
+
+        if (episodes.isEmpty()) {
+            episodes.add(
+                newEpisode(url) {
+                    this.name    = "Bölüm 1"
+                    this.season  = 1
+                    this.episode = 1
+                }
+            )
+        }
+
+        return newTvSeriesLoadResponse(
+            title,
+            url,
+            TvType.AsianDrama,
+            episodes.sortedWith(compareBy({ it.season ?: 1 }, { it.episode ?: 0 }))
+        ) {
+            this.posterUrl = poster
+            this.plot      = plot
+            this.tags      = tags.distinct()
         }
     }
 
@@ -208,78 +211,54 @@ class Shortizle : MainAPI() {
     ): Boolean {
         DomainConfig.sync(this, "Shortizle")
         val data = DomainConfig.rewrite(data, initialMainUrl, mainUrl)
-        val pageResp = try {
-            app.get(data)
-        } catch (t: Throwable) {
-            Log.e("Shortizle", "İzleme sayfası açılamadı: ${t.message}")
-            return false
+        val html = runCatching { app.get(data, referer = "$mainUrl/").text }.getOrNull().orEmpty()
+        val reqHeaders = mapOf("Referer" to "$mainUrl/", "Origin" to mainUrl)
+
+        val seenSubs = LinkedHashSet<String>()
+        subUrlRegex.findAll(html).forEach { m ->
+            val subUrl = m.value.replace("\\/", "/")
+            if (seenSubs.add(subUrl)) {
+                subtitleCallback.invoke(newSubtitleFile("Türkçe", subUrl))
+            }
         }
 
-        val props = extractProps(pageResp.document) ?: return false
-        val extSources = props.optJSONObject("externalSources") ?: return false
+        val candidates = LinkedHashSet<String>()
+        mediaUrlRegex.findAll(html).forEach { m ->
+            val u = m.value.replace("\\/", "/")
+            if (!u.contains("poster", ignoreCase = true)) {
+                candidates.add(u)
+            }
+        }
 
-        val kinds = listOf(
-            "dublaj"  to "Türkçe Dublaj",
-            "altyazi" to "Türkçe Altyazılı"
-        )
+        // Fallback: direct /<slug>/<ep>.mp4 endpoint on shortizle.net
+        val trimmedData = data.trimEnd('/')
+        if (Regex("""/\d+$""").containsMatchIn(trimmedData)) {
+            candidates.add("$trimmedData.mp4")
+        }
 
-        val seenUrls = LinkedHashSet<String>()
-        val seenSubs = LinkedHashSet<String>()
         var emitted = false
-
-        for ((kindKey, kindLabel) in kinds) {
-            val arr = extSources.optJSONArray(kindKey) ?: continue
-            for (i in 0 until arr.length()) {
-                val srcObj = arr.optJSONObject(i) ?: continue
-                var streamUrl = srcObj.optString("url").replace("\\/", "/").trim()
-                var subUrl = srcObj.optString("subtitle_url").replace("\\/", "/").trim()
-                var streamType = srcObj.optString("type").lowercase()
-
-                val resolveUrl = srcObj.optString("resolve_url").replace("\\/", "/").trim()
-                if (!streamUrl.startsWith("http") && resolveUrl.isNotBlank()) {
-                    val resolvedJson = runCatching {
-                        app.get(
-                            fixUrl(resolveUrl),
-                            headers = mapOf(
-                                "Referer"          to data,
-                                "Accept"           to "application/json",
-                                "X-Requested-With" to "XMLHttpRequest"
-                            ),
-                            cookies = pageResp.cookies
-                        ).text
-                    }.getOrNull().orEmpty()
-
-                    val rObj = runCatching { JSONObject(resolvedJson) }.getOrNull()
-                    if (rObj != null) {
-                        streamUrl = rObj.optString("url").replace("\\/", "/").trim()
-                        if (subUrl.isBlank() || subUrl == "null") {
-                            subUrl = rObj.optString("subtitle_url").replace("\\/", "/").trim()
+        for ((idx, mediaUrl) in candidates.withIndex()) {
+            val label = if (candidates.size > 1) "$name #${idx + 1}" else name
+            if (mediaUrl.contains(".m3u8", ignoreCase = true)) {
+                val generated = runCatching {
+                    M3u8Helper.generateM3u8(name, mediaUrl, "$mainUrl/", headers = reqHeaders)
+                }.getOrNull().orEmpty()
+                if (generated.isNotEmpty()) {
+                    generated.forEach(callback)
+                    emitted = true
+                } else {
+                    callback.invoke(
+                        newExtractorLink(name, label, mediaUrl, ExtractorLinkType.M3U8) {
+                            this.referer = "$mainUrl/"
+                            this.headers = reqHeaders
+                            this.quality = Qualities.P1080.value
                         }
-                        if (streamType.isBlank()) {
-                            streamType = rObj.optString("type").lowercase()
-                        }
-                    }
+                    )
+                    emitted = true
                 }
-
-                if (!streamUrl.startsWith("http") || !seenUrls.add(streamUrl)) continue
-
-                if (subUrl.isNotBlank() && subUrl != "null") {
-                    val fixedSub = fixUrlNull(subUrl)
-                    if (fixedSub != null && seenSubs.add(fixedSub)) {
-                        subtitleCallback.invoke(SubtitleFile("Türkçe", fixedSub))
-                    }
-                }
-
-                val isHls = streamType == "hls" || streamUrl.contains(".m3u8", ignoreCase = true)
-                val reqHeaders = mapOf("Referer" to "$mainUrl/", "Origin" to mainUrl)
-
+            } else {
                 callback.invoke(
-                    newExtractorLink(
-                        source = "${this.name} • $kindLabel",
-                        name   = "${this.name} • $kindLabel",
-                        url    = streamUrl,
-                        type   = if (isHls) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
-                    ) {
+                    newExtractorLink(name, label, mediaUrl, ExtractorLinkType.VIDEO) {
                         this.referer = "$mainUrl/"
                         this.headers = reqHeaders
                         this.quality = Qualities.P1080.value
@@ -289,6 +268,9 @@ class Shortizle : MainAPI() {
             }
         }
 
+        if (!emitted) {
+            Log.e("Shortizle", "Video linki bulunamadı: $data")
+        }
         return emitted
     }
 }

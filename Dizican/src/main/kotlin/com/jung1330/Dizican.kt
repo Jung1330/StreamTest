@@ -5,13 +5,14 @@ package com.jung1330
 import android.util.Log
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
+import org.json.JSONArray
 import org.jsoup.nodes.Document
 import java.net.URI
 import java.net.URLDecoder
 import java.net.URLEncoder
 
 class Dizican : MainAPI() {
-    override var mainUrl              = "https://dizican.cc"
+    override var mainUrl              = "https://dizican.net"
     private val initialMainUrl = mainUrl
     override var name                 = "DiziCaN"
     override val hasMainPage          = true
@@ -94,22 +95,23 @@ class Dizican : MainAPI() {
             }
         }
 
-        doc.select("a.dz-card[href]").forEach { card ->
+        doc.select("a.card[href], a.dz-card[href]").forEach { card ->
             val href = fixUrlNull(card.attr("href")) ?: return@forEach
-            if (href.contains("/dizi-kategori/") || href.contains("/yapim/") || href.contains("/oyuncu/") || href.contains("/ulke/")) {
+            if (href.contains("/dizi-kategori/") || href.contains("/yapim/") || href.contains("/oyuncu/") || href.contains("/ulke/") || href.contains("/turler/") || href.contains("/yillar/")) {
                 return@forEach
             }
 
-            val rawTitle = card.selectFirst(".dz-title")?.text()?.trim().orEmpty()
+            val rawTitle = card.selectFirst("h3, .dz-title")?.text()?.trim().orEmpty()
                 .ifBlank { card.attr("title").trim() }
                 .ifBlank { card.selectFirst("img")?.attr("alt")?.trim().orEmpty() }
 
             val title = cleanTitle(rawTitle)
             if (title.isBlank()) return@forEach
 
-            val poster = fixUrlNull(card.selectFirst("img")?.attr("src"))
+            val img = card.selectFirst("img")
+            val poster = fixUrlNull(img?.attr("data-src")?.ifBlank { null } ?: img?.attr("src"))
                 ?.takeIf { !it.startsWith("data:") }
-            val year = card.selectFirst(".dz-year")?.text()?.trim()?.let { txt ->
+            val year = card.selectFirst("small, .dz-year")?.text()?.trim()?.let { txt ->
                 Regex("""\b(19|20)\d{2}\b""").find(txt)?.value?.toIntOrNull()
             }
 
@@ -428,13 +430,37 @@ class Dizican : MainAPI() {
                 runCatching { app.get(partUrl, headers = mapOf("Referer" to data)).document }.getOrNull() ?: continue
             }
 
+            val candidateUrls = mutableListOf<Pair<String, String>>()
+
+            // Yeni tema: data-src='[{"u":"https://...","t":"embed"}, ...]'
+            doc.select("[data-src]").forEach { el ->
+                val raw = el.attr("data-src").trim()
+                if (raw.startsWith("[")) {
+                    runCatching {
+                        val arr = JSONArray(raw)
+                        for (i in 0 until arr.length()) {
+                            val obj = arr.optJSONObject(i) ?: continue
+                            val u = obj.optString("u").replace("\\/", "/").trim()
+                            if (u.isNotBlank()) {
+                                val lbl = if (arr.length() > 1) "$partLabel ${i + 1}" else partLabel
+                                candidateUrls.add(u to lbl)
+                            }
+                        }
+                    }
+                }
+            }
+
             doc.select(".video-content iframe, .player-box iframe, .video-box iframe, iframe[src], iframe[data-src], iframe[vdo-src]").forEach { iframe ->
                 val rawSrc = iframe.attr("src")
                     .ifBlank { iframe.attr("data-src") }
                     .ifBlank { iframe.attr("vdo-src") }
                     .trim()
-                if (rawSrc.isBlank() || rawSrc.startsWith("about:") || rawSrc.startsWith("javascript:")) return@forEach
+                if (rawSrc.isNotBlank() && !rawSrc.startsWith("about:") && !rawSrc.startsWith("javascript:")) {
+                    candidateUrls.add(rawSrc to partLabel)
+                }
+            }
 
+            for ((rawSrc, curLabel) in candidateUrls) {
                 var iframeUrl = resolveRelativeUrl(partUrl, rawSrc)
                 if (iframeUrl.startsWith("http://ok.ru", ignoreCase = true) || iframeUrl.startsWith("http://odnoklassniki.ru", ignoreCase = true)) {
                     iframeUrl = "https://" + iframeUrl.removePrefix("http://")
@@ -445,18 +471,18 @@ class Dizican : MainAPI() {
                     iframeUrl.contains("facebook.com", true) ||
                     iframeUrl.contains("google.com", true)
                 ) {
-                    return@forEach
+                    continue
                 }
 
-                if (!seenIframes.add(iframeUrl)) return@forEach
+                if (!seenIframes.add(iframeUrl)) continue
 
                 when {
                     iframeUrl.contains("hintdizi.com", ignoreCase = true) || videoParamRegex.containsMatchIn(iframeUrl) -> {
-                        extractHintPlayer(iframeUrl, partUrl, partLabel, seenSubs, subtitleCallback, wrappedCallback)
+                        extractHintPlayer(iframeUrl, partUrl, curLabel, seenSubs, subtitleCallback, wrappedCallback)
                     }
 
                     iframeUrl.contains("vidmoly", ignoreCase = true) -> {
-                        if (!extractVidmoly(iframeUrl, "$mainUrl/", "${this.name} ($partLabel)", seenSubs, subtitleCallback, wrappedCallback)) {
+                        if (!extractVidmoly(iframeUrl, "$mainUrl/", "${this.name} ($curLabel)", seenSubs, subtitleCallback, wrappedCallback)) {
                             loadExtractor(iframeUrl, "$mainUrl/", subtitleCallback, wrappedCallback)
                         }
                     }
